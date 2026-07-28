@@ -69,7 +69,8 @@ VideoWebCanvas/
 
 | Demo | 说明 |
 |------|------|
-| [demos/neox-byok](./demos/neox-byok) | NeoX「如何配置 BYOK」样板 · ~48s · 真 Providers 截帧 + 延迟条 |
+| [neox-byok](./demos/neox-byok) | NeoX「如何配置 BYOK」样板 · ~48s · 真 Providers 截帧 + 延迟条 |
+| [easyaiconfig-codex-remote](./demos/easyaiconfig-codex-remote) | **第 1 期** · 远程 Codex / App Server · EasyAIConfig · 录制中 |
 
 ```bash
 npm run preview -- neox-byok

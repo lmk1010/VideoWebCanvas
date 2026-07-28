@@ -1,0 +1,11 @@
+{
+  "name": "easyaiconfig-codex-remote",
+  "title": "还可以这样远程使用 Codex？惊呆了",
+  "episode": 1,
+  "product": "EasyAIConfig",
+  "duration": 55,
+  "width": 1920,
+  "height": 1080,
+  "language": "zh-CN",
+  "topic": "Codex App Server remote via EasyAIConfig Android Timeline (HTTP+SSE)"
+}

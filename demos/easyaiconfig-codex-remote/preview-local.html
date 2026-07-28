@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <title>还可以这样远程使用 Codex？惊呆了</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    :root {
+      --accent: #2dd4bf; --text: #f8fafc; --muted: #94a3b8;
+      --font: "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px; height: 1080px; overflow: hidden;
+      background: #070b14; color: var(--text); font-family: var(--font);
+    }
+    #root { position: relative; width: 1920px; height: 1080px; }
+    .scene { position: absolute; inset: 0; overflow: hidden; }
+    .bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(45,212,191,.12), transparent 50%),
+        radial-gradient(ellipse at 80% 70%, rgba(56,189,248,.1), transparent 45%),
+        #070b14;
+    }
+    .caption {
+      position: absolute; left: 50%; bottom: 48px; transform: translateX(-50%); z-index: 40;
+      padding: 12px 26px; border-radius: 999px; font-size: 26px; font-weight: 650;
+      background: rgba(2,6,23,.82); border: 1px solid rgba(148,163,184,.28); white-space: nowrap;
+    }
+    .stack {
+      position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column;
+      justify-content: center; padding: 100px 120px;
+    }
+    .eyebrow { font-size: 22px; font-weight: 750; letter-spacing: .14em; color: var(--accent); text-transform: uppercase; }
+    .h1 { margin-top: 14px; font-size: 72px; font-weight: 850; letter-spacing: -.03em; line-height: 1.08; max-width: 1500px; }
+    .sub { margin-top: 18px; font-size: 30px; color: var(--muted); max-width: 1200px; line-height: 1.4; }
+    .stamp {
+      position: absolute; top: 36px; right: 48px; z-index: 30;
+      padding: 10px 16px; border-radius: 999px; font-size: 16px; font-weight: 750;
+      color: #a7f3d0; background: rgba(6,78,59,.55); border: 1px solid rgba(52,211,153,.35);
+    }
+    .compare {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 36px; max-width: 1600px;
+    }
+    .card {
+      border-radius: 20px; padding: 28px 26px; min-height: 320px;
+      background: rgba(15,23,42,.72); border: 1px solid rgba(255,255,255,.12);
+    }
+    .card h3 { font-size: 28px; margin-bottom: 12px; }
+    .card p { font-size: 22px; color: #cbd5e1; line-height: 1.45; }
+    .card.on { box-shadow: inset 0 0 0 2px rgba(45,212,191,.7); }
+    .flow {
+      margin-top: 40px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 24px; font-weight: 700;
+    }
+    .pill {
+      padding: 14px 20px; border-radius: 14px; background: rgba(15,23,42,.8);
+      border: 1px solid rgba(255,255,255,.14);
+    }
+    .arrow { color: var(--accent); font-size: 28px; }
+    .shot {
+      position: absolute; inset: 80px 100px 120px; border-radius: 18px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.12); background: #0a0a0a center / cover no-repeat;
+      box-shadow: 0 40px 100px rgba(0,0,0,.45);
+    }
+    .placeholder {
+      position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
+      color: var(--muted); font-size: 28px; padding: 40px; background: rgba(15,23,42,.85);
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="55" data-width="1920" data-height="1080">
+
+    <!-- 0–4 钩子 -->
+    <div class="clip scene" data-start="0" data-duration="4" data-track-index="1">
+      <div class="bg"></div>
+      <div class="stamp">第 1 期 · EasyAIConfig</div>
+      <div class="stack">
+        <div class="eyebrow" id="s1-eye">MK · Agent 博主</div>
+        <h1 class="h1" id="s1-h">还可以这样远程使用 Codex？</h1>
+        <p class="sub" id="s1-sub">不是刮终端——接官方 App Server，手机走结构化 Timeline。</p>
+      </div>
+      <div class="caption">钩子 · 远程 Codex 换条路</div>
+    </div>
+
+    <!-- 4–12 竞品语境 -->
+    <div class="clip scene" data-start="4" data-duration="8" data-track-index="2">
+      <div class="bg"></div>
+      <div class="stack">
+        <div class="eyebrow">现状</div>
+        <h1 class="h1" style="font-size:56px" id="s2-h">Hook 拦状态 · 终端整段镜像</h1>
+        <p class="sub" id="s2-sub">Orca 等方案都成熟：显示稳、反馈快。我们想要协议面，不只是画面。</p>
+      </div>
+      <div class="caption">Hook 快 · 终端稳 · 都成熟</div>
+    </div>
+
+    <!-- 12–22 App Server -->
+    <div class="clip scene" data-start="12" data-duration="10" data-track-index="3">
+      <div class="bg"></div>
+      <div class="stack">
+        <div class="eyebrow">Codex 官方能力</div>
+        <h1 class="h1" style="font-size:54px" id="s3-h">App Server：Core 长期进程<br/>外面 JSON-RPC 驱动</h1>
+        <div class="flow" id="s3-flow">
+          <span class="pill">不拉 TUI</span>
+          <span class="arrow">→</span>
+          <span class="pill">codex app-server</span>
+          <span class="arrow">→</span>
+          <span class="pill">stdio JSON-RPC</span>
+        </div>
+      </div>
+      <div class="caption">翻源码发现：官方就有这条路</div>
+    </div>
+
+    <!-- 22–32 真机位（素材到位后换 background-image） -->
+    <div class="clip scene" data-start="22" data-duration="10" data-track-index="4">
+      <div class="bg"></div>
+      <div class="shot" id="s4-shot" style="background-image:url('assets/ui/real-phone-timeline-1.png')">
+        <div class="placeholder" id="s4-ph">重启后放入<br/>assets/ui/real-phone-timeline-1.png<br/>或 real-desktop-session.png</div>
+      </div>
+      <div class="caption">EasyAIConfig · 手机 Timeline · 本机跑 agent</div>
+    </div>
+
+    <!-- 32–42 三列对比 -->
+    <div class="clip scene" data-start="32" data-duration="10" data-track-index="5">
+      <div class="bg"></div>
+      <div class="stack" style="justify-content:flex-start;padding-top:90px">
+        <div class="eyebrow">路线对比</div>
+        <h1 class="h1" style="font-size:48px;margin-top:10px">三种远程，差在哪</h1>
+        <div class="compare" id="s5-cmp">
+          <div class="card" id="c1"><h3>Hook 拦截</h3><p>状态快，但拿不到完整对话协议面。</p></div>
+          <div class="card" id="c2"><h3>终端搬运</h3><p>显示最稳，前端基本绑死在 TUI 上。</p></div>
+          <div class="card" id="c3"><h3>App Server</h3><p>结构化事件，和官方客户端同一层；Timeline 可自研，仍是原版运行时。</p></div>
+        </div>
+      </div>
+      <div class="caption">Hook · 终端 · App Server</div>
+    </div>
+
+    <!-- 42–50 通信 -->
+    <div class="clip scene" data-start="42" data-duration="8" data-track-index="6">
+      <div class="bg"></div>
+      <div class="stack">
+        <div class="eyebrow">通信</div>
+        <h1 class="h1" style="font-size:48px" id="s6-h">stdio JSON-RPC → HTTP + SSE</h1>
+        <div class="flow" id="s6-flow">
+          <span class="pill">手机</span>
+          <span class="arrow">← SSE ←</span>
+          <span class="pill">EasyAIConfig</span>
+          <span class="arrow">← stdio ←</span>
+          <span class="pill">app-server</span>
+        </div>
+        <p class="sub">不刮 ANSI，又快又干净。</p>
+      </div>
+      <div class="caption">不是 WebSocket · 是 HTTP + SSE</div>
+    </div>
+
+    <!-- 50–55 CTA -->
+    <div class="clip scene" data-start="50" data-duration="5" data-track-index="7">
+      <div class="bg"></div>
+      <div class="stack">
+        <div class="eyebrow">Open Source</div>
+        <h1 class="h1" id="s7-h">想研究？直接看代码</h1>
+        <p class="sub">EasyAIConfig · 完全开源 · 第 1 期</p>
+      </div>
+      <div class="caption">开源 · 代码里见</div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
+    const from = (t, v, at) => tl.from(t, { immediateRender: false, ...v }, at);
+
+    from("#s1-eye", { opacity: 0, y: 12, duration: 0.35 }, 0.15);
+    from("#s1-h", { opacity: 0, y: 28, duration: 0.5 }, 0.28);
+    from("#s1-sub", { opacity: 0, y: 16, duration: 0.4 }, 0.5);
+
+    from("#s2-h", { opacity: 0, y: 24, duration: 0.45 }, 4.15);
+    from("#s2-sub", { opacity: 0, y: 14, duration: 0.4 }, 4.4);
+
+    from("#s3-h", { opacity: 0, y: 24, duration: 0.45 }, 12.15);
+    from("#s3-flow .pill, #s3-flow .arrow", { opacity: 0, y: 12, stagger: 0.08, duration: 0.35 }, 12.6);
+
+    // hide placeholder if real image loads
+    const img = new Image();
+    img.onload = () => { const ph = document.getElementById("s4-ph"); if (ph) ph.style.display = "none"; };
+    img.src = "assets/ui/real-phone-timeline-1.png";
+
+    from("#c1", { opacity: 0, y: 24, duration: 0.4 }, 32.2);
+    from("#c2", { opacity: 0, y: 24, duration: 0.4 }, 32.45);
+    from("#c3", { opacity: 0, y: 24, duration: 0.4 }, 32.7);
+    tl.to("#c1", { boxShadow: "inset 0 0 0 2px rgba(56,189,248,0.7)", duration: 0.25 }, 34.0);
+    tl.to("#c1", { boxShadow: "none", duration: 0.2 }, 36.0);
+    tl.to("#c2", { boxShadow: "inset 0 0 0 2px rgba(251,191,36,0.7)", duration: 0.25 }, 36.1);
+    tl.to("#c2", { boxShadow: "none", duration: 0.2 }, 38.2);
+    tl.to("#c3", { className: "+=on", duration: 0.01 }, 38.3);
+    tl.to("#c3", { boxShadow: "inset 0 0 0 2px rgba(45,212,191,0.85)", duration: 0.25 }, 38.3);
+
+    from("#s6-h", { opacity: 0, y: 20, duration: 0.4 }, 42.15);
+    from("#s6-flow .pill, #s6-flow .arrow", { opacity: 0, y: 12, stagger: 0.08, duration: 0.3 }, 42.5);
+
+    from("#s7-h", { opacity: 0, y: 22, duration: 0.45 }, 50.15);
+
+    window.__timelines.main = tl;
+  </script>
+
+<style id="local-scrub-style">
+  #local-scrub{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;display:flex;gap:12px;align-items:center;
+    padding:10px 14px;border-radius:12px;background:rgba(15,23,42,.92);color:#fff;font:14px/1.2 system-ui;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+  #local-scrub input{flex:1}
+  #local-scrub button{border:0;border-radius:8px;padding:8px 14px;background:#2dd4bf;color:#042f2e;font-weight:700;cursor:pointer}
+</style>
+<div id="local-scrub">
+  <button type="button" id="ls-play">Play</button>
+  <input id="ls-range" type="range" min="0" max="55.0" step="0.05" value="0.2"/>
+  <span id="ls-time">0.20s</span>
+</div>
+<script>
+(() => {
+  const DURATION = 55.0;
+  const tl = () => window.__timelines && window.__timelines.main;
+  const range = document.getElementById('ls-range');
+  const time = document.getElementById('ls-time');
+  const btn = document.getElementById('ls-play');
+  let playing = false;
+  const gateScenes = (t) => {
+    document.querySelectorAll('.clip.scene').forEach((el) => {
+      const start = Number(el.getAttribute('data-start') || 0);
+      const dur = Number(el.getAttribute('data-duration') || 0);
+      const on = t >= start && t < start + dur - 1e-6;
+      el.style.opacity = on ? '1' : '0';
+      el.style.visibility = on ? 'visible' : 'hidden';
+      el.style.pointerEvents = on ? 'auto' : 'none';
+    });
+  };
+  const seek = (t) => {
+    t = Number(t);
+    const timeline = tl();
+    if (timeline) { timeline.pause(); timeline.time(t); }
+    gateScenes(t);
+    time.textContent = t.toFixed(2) + 's';
+  };
+  range.addEventListener('input', () => { playing=false; btn.textContent='Play'; seek(range.value); });
+  btn.addEventListener('click', () => {
+    playing = !playing;
+    btn.textContent = playing ? 'Pause' : 'Play';
+    if (!playing) return;
+    let last = performance.now();
+    const tick = (now) => {
+      if (!playing) return;
+      const dt = (now - last) / 1000;
+      last = now;
+      let t = Number(range.value) + dt;
+      if (t >= DURATION) { t = DURATION; playing=false; btn.textContent='Play'; }
+      range.value = t;
+      seek(t);
+      if (playing) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  setTimeout(() => seek(0.2), 80);
+})();
+</script>
+
+</body>
+</html>
