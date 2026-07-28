@@ -1,0 +1,16 @@
+node_modules/
+.hyperframes/
+dist/
+output/*.mp4
+output/*.png
+output/*.mov
+output/frames/
+.DS_Store
+*.log
+.env
+demos/*/assets/talking/*.mp4
+demos/*/assets/talking/*.mov
+!demos/*/assets/talking/.gitkeep
+
+.thumbnails/
+demos/**/.thumbnails/

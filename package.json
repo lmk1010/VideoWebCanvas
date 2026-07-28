@@ -1,0 +1,17 @@
+{
+  "name": "videowebcanvas",
+  "private": true,
+  "description": "HTML/Web compositions for short-video graphics — talking-head base + product UI overlays (HyperFrames)",
+  "scripts": {
+    "new": "bash scripts/new-demo.sh",
+    "preview": "bash scripts/preview-demo.sh",
+    "render": "bash scripts/render-demo.sh",
+    "capture": "bash scripts/capture-window.sh",
+    "measure": "node scripts/measure-hotspots.mjs",
+    "gen:preview": "python3 scripts/gen-preview-local.py",
+    "demo:neox-byok": "npm run preview -- neox-byok",
+    "studio:neox-byok": "npm --prefix demos/neox-byok run dev",
+    "render:neox-byok": "npm run render -- neox-byok",
+    "check:neox-byok": "npm --prefix demos/neox-byok run check"
+  }
+}

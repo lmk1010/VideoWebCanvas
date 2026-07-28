@@ -1,0 +1,19 @@
+/* NeoX short-video tokens — dark product explainers */
+:root {
+  --nx-bg: #070b14;
+  --nx-bg-elev: #0f172a;
+  --nx-surface: #111827;
+  --nx-border: rgba(148, 163, 184, 0.22);
+  --nx-text: #f8fafc;
+  --nx-muted: #94a3b8;
+  --nx-accent: #2dd4bf;
+  --nx-accent-2: #38bdf8;
+  --nx-warn: #fbbf24;
+  --nx-ok: #34d399;
+  --nx-card: #ffffff;
+  --nx-card-text: #0f172a;
+  --nx-shadow: 0 40px 120px rgba(0, 0, 0, 0.55);
+  --nx-font-display: "Syne", "Segoe UI", sans-serif;
+  --nx-font-body: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --nx-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}

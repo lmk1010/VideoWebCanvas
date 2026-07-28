@@ -1,0 +1,16 @@
+{
+  "playwrightPackage": "../../../Neox/packages/neox-core/package.json",
+  "targets": [
+    { "id": "settings", "before": "escape", "select": "css:button[title=\"Settings\"], button[aria-label=\"Settings\"]" },
+    {
+      "id": "providersNav",
+      "click": "css:button[title=\"Settings\"], button[aria-label=\"Settings\"]",
+      "waitMs": 900,
+      "select": "text:/Providers \\(BYOK\\)/i"
+    },
+    {
+      "id": "addProvider",
+      "select": "text:/Add Provider/i"
+    }
+  ]
+}

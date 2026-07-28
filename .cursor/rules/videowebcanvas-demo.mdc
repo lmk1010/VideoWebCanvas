@@ -1,0 +1,18 @@
+---
+description: VideoWebCanvas product-UI explainer demos — real screenshots, tracked hotspots, seekable GSAP
+globs: demos/**/*
+alwaysApply: false
+---
+
+# VideoWebCanvas demo rules
+
+When editing `demos/**`:
+
+1. **Real UI for product chrome** — use `assets/ui/real-*` screenshots. Do not CSS-fake Settings/Providers as the hero.
+2. **Hotspots track the shot** — put `.hot` inside `.shot-stage`; positions from `hotspots.json` (% of window). Transform the stage, not the ring alone.
+3. **Seekable motion only** — GSAP timeline `paused: true` on `window.__timelines.main`. No wall-clock animation for final frames.
+4. **Script drives copy** — scene copy/旁白 live in `SCRIPT.md` / `BRIEF.md`; don’t hardcode a one-off story without updating them.
+5. **Charts need true scale** — document the formula (e.g. latency `ms/500`); never “stretch tallest bar to 100%” without a declared max.
+6. **New video** — follow skill `product-ui-explainer-video` and `templates/briefs/BRIEF.template.md`.
+
+Capture details: demo `CAPTURE.md` or skill reference. Glass UI → Screen Recording + window capture, not CDP video.

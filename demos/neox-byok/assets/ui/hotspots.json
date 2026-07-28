@@ -1,0 +1,11 @@
+{
+  "win": { "w": 1250, "h": 700, "dpr": 2 },
+  "note": "Percentages are CSS viewport fractions from live NeoX CDP getBoundingClientRect. Use with background-size:100% 100% so rings track the shot stage transform.",
+  "settings": { "l": 87.2, "t": 0.6, "wp": 3.2, "hp": 5.2 },
+  "providersNav": { "l": 6.7, "t": 48.5, "wp": 18.4, "hp": 6.8 },
+  "addProvider": { "l": 79.6, "t": 14.8, "wp": 12.0, "hp": 6.6 },
+  "stats": { "l": 28.4, "t": 23.4, "wp": 63.0, "hp": 12.6 },
+  "firstCard": { "l": 28.4, "t": 36.2, "wp": 31.4, "hp": 23.0 },
+  "oauth": { "l": 28.4, "t": 34.4, "wp": 31.4, "hp": 19.2 },
+  "apiKey": { "l": 59.9, "t": 34.4, "wp": 31.4, "hp": 19.2 }
+}

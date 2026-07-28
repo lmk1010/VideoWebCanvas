@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <title>__TITLE__</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1920px; height: 1080px; overflow: hidden; background: #070b14; color: #f8fafc;
+      font-family: "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif; }
+    #root { position: relative; width: 1920px; height: 1080px; }
+    .scene { position: absolute; inset: 0; overflow: hidden; }
+    /* Talking-head base (optional) — put talk.mp4 in assets/talking/ */
+    .talk-layer {
+      position: absolute; inset: 0; object-fit: cover; width: 100%; height: 100%;
+      opacity: 0.35; z-index: 0;
+    }
+    .shot-stage { position: absolute; inset: 0; transform-origin: center center; z-index: 2; }
+    .shot-bg {
+      position: absolute; inset: 0;
+      background: #0a0a0a center / 100% 100% no-repeat;
+    }
+    .hot {
+      position: absolute; z-index: 5; pointer-events: none; opacity: 0;
+      border-radius: 12px; border: 2.5px solid rgba(45,212,191,.95);
+      box-shadow: 0 0 0 3px rgba(45,212,191,.18), 0 0 28px rgba(45,212,191,.35);
+    }
+    .veil {
+      position: absolute; inset: 0; z-index: 3; pointer-events: none;
+      background: linear-gradient(180deg, rgba(2,6,23,.2), rgba(2,6,23,.55));
+    }
+    .stack {
+      position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 80px 100px 140px;
+    }
+    .h1 { font-size: 72px; font-weight: 800; letter-spacing: -.03em; text-shadow: 0 16px 40px rgba(0,0,0,.5); }
+    .sub { margin-top: 14px; font-size: 28px; color: #cbd5e1; max-width: 1100px; }
+    .caption {
+      position: absolute; left: 50%; bottom: 42px; transform: translateX(-50%); z-index: 80;
+      padding: 12px 26px; border-radius: 999px; font-size: 26px; font-weight: 600;
+      background: rgba(2,6,23,.82); border: 1px solid rgba(148,163,184,.28);
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="48" data-width="1920" data-height="1080">
+    <div id="s1" class="clip scene" data-start="0" data-duration="48" data-track-index="1">
+      <!-- Optional: <video class="talk-layer clip" data-start="0" data-duration="48" data-track-index="0" src="assets/talking/talk.mp4" muted playsinline></video> -->
+      <div class="shot-stage" id="s1-stage">
+        <div class="shot-bg" style="background-image:url('assets/ui/real-hero.png')"></div>
+        <!-- hotspots from assets/ui/hotspots.json → paste % here -->
+      </div>
+      <div class="veil"></div>
+      <div class="stack">
+        <h1 class="h1" id="s1-h">__TITLE__</h1>
+        <p class="sub" id="s1-sub">填 BRIEF / SCRIPT → 放真截帧与口播底轨 → 上层叠图表与标注。</p>
+      </div>
+      <div class="caption">口播底轨 + 上层素材 · VideoWebCanvas</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
+    tl.from("#s1-h", { opacity: 0, y: 28, duration: 0.55 }, 0.2);
+    tl.from("#s1-sub", { opacity: 0, y: 16, duration: 0.4 }, 0.45);
+    tl.fromTo("#s1-stage", { scale: 1.06 }, { scale: 1.0, duration: 8, ease: "none" }, 0);
+    window.__timelines.main = tl;
+  </script>
+</body>
+</html>

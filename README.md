@@ -1,34 +1,57 @@
 # VideoWebCanvas
 
-用 HTML / Web 做视频画面：表格、柱状图、动效、叠层字幕——先当「可预览的幻灯片」，再渲染成图或 MP4。
+HTML / Web 做短视频画面：**口播底轨（你出镜说话）+ 上层真 UI / 图表 / 字幕**，再渲染成 MP4。  
+面向持续出片的 **Agent 博主** 产线。
 
-目标不是替代完整 NLE，而是把剪辑软件里最痛苦的那部分（动态表格、数据图、对比卡、信息叠层）改成代码可控、可复用、可批量生成。
+## 快速出片
 
-## Why
+```bash
+# 1) 新片
+npm run new -- my-topic "本期标题"
 
-- 剪辑时间轴里改表格/动画成本高
-- 口播/教程需要大量结构化画面（对比表、柱状图、截图框）
-- Agent 更擅长写 HTML/CSS/动画，不擅长点剪辑 UI
+# 2) 你：写 demos/my-topic/BRIEF.md + SCRIPT.md，拍说话视频 → assets/talking/talk.mp4
 
-## Direction
+# 3) 配图（点选窗口）
+npm run capture -- my-topic real-hero
 
-参考 [HyperFrames](https://github.com/heygen-com/hyperframes) 的主路径：
+# 4) 预览 / 渲染
+npm run preview -- my-topic    # http://127.0.0.1:8765/preview-local.html
+npm run render -- my-topic     # → output/my-topic-draft.mp4
+```
 
-1. **Author**：HTML composition（`data-start` / `data-duration` + seekable 动画）
-2. **Preview**：浏览器实时预览
-3. **Render**：Headless Chrome 逐帧 seek → 截帧 → FFmpeg 编码 MP4
+完整说明：[docs/PIPELINE.md](./docs/PIPELINE.md)
 
-本地参考源码：`../_refs/hyperframes`
+## 结构
 
-## Status
+```
+VideoWebCanvas/
+  demos/<slug>/          # 每期一片
+    BRIEF.md / SCRIPT.md
+    assets/talking/      # 你的说话底轨
+    assets/ui/           # 真产品截帧 + hotspots.json
+  scripts/               # new / capture / measure / preview / render
+  templates/             # Brief + demo-shell
+  .cursor/skills/        # Agent 流程说明书
+  .cursor/rules/         # 改 demo 硬约束
+  output/                # MP4（gitignore）
+```
 
-脚手架阶段。后续计划：
+**可变**：文案、截帧、口播视频。**固化**：脚本 + skill + `.shot-stage` 结构。
 
-- [ ] 场景模板（表格揭示、对比卡、柱状图、截图叠层）
-- [ ] 预览页 + 导出静帧 / MP4
-- [ ] 与口播稿 / 时间轴对齐的 scene JSON
+## Demo
 
-## Quick links
+| Demo | 说明 |
+|------|------|
+| [neox-byok](./demos/neox-byok) | NeoX BYOK 讲解样板 · ~48s |
 
-- HyperFrames docs: https://hyperframes.heygen.com/introduction
-- Catalog (charts etc.): https://hyperframes.heygen.com/catalog/blocks/data-chart
+```bash
+npm run preview -- neox-byok
+npm run render -- neox-byok
+```
+
+## Agent
+
+做产品 UI 讲解 / 叠层短视频时走 skill：  
+`.cursor/skills/product-ui-explainer-video/`
+
+原理：HTML + seekable GSAP → Chrome 逐帧 → FFmpeg。参考 [HyperFrames](https://github.com/heygen-com/hyperframes)。
