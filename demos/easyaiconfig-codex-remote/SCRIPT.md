@@ -1,53 +1,81 @@
 # 第 1 期 · 还可以这样远程使用 Codex？惊呆了
 
-口播定稿（可按镜头微调时长）。总长约 **50–55s**。
+作者：刘明康 · MK  
+定位：给爱折腾的人摊开远程地图；**Orca / EasyAIConfig 都推**，但讲清差在哪。  
+总长约 **55–60s**。
+
+源码依据（口播可点到为止，别念文件名）：
+- Orca：PTY 里跑 Codex **TUI**；手机 companion = 终端 scrollback + hooks 状态（WebSocket）
+- EasyAIConfig：手机快速通道 = 官方 **`codex app-server`** JSON-RPC + **HTTP/SSE** 结构化 Timeline
 
 ---
 
-## 全文旁白
+## 全文旁白（定稿）
 
-这几天一直在琢磨怎么远程用 Codex。也看了不少开源方案，比如 Orca：有的走 Hook 拦状态，有的把整段终端直接镜像过去。终端显示稳，Hook 反馈也快，产品上都挺成熟。
+这几天我一直在琢磨：Codex 能不能远程用得舒服一点。爱折腾的人其实挺多——人在外面，电脑在家里跑 agent。
 
-后来翻 Codex 源码发现：它本身就支持 App Server 启动——不拉 TUI，把 Codex Core 暴露成长期进程，外面用双向 JSON-RPC 驱动。于是我直接接到 EasyAIConfig 里，做了个安卓端：手机远程在电脑上拉起 Codex 后端，本机跑 agent，手机走结构化 Timeline。灵活度最高，体感也接近原版 Codex。
+我也认真看了开源里做得好的，比如 **Orca**。它强在哪？把 Agent 放进 git worktree，在**真终端**里跑 Codex TUI；状态靠 Hook，手机 companion 用 WebSocket 看 scrollback、跟进回复。终端稳、编排强，适合并行干活、对照结果。**你要是图稳、图多 Agent 编排，我直接推荐 Orca**，真没必要跟自己较劲。
 
-和主流方案比一下就清楚了：
+那 Orca 手机端主要是什么体验？基本是**遥控台 + 终端镜像**——看得见、跟得上，但对话协议面还是绑在 TUI 上的：审批、工具调用，更多是往终端里回 `yes`、打字，而不是一排产品按钮。
 
-- Hook 拦截：状态快，但拿不到完整对话协议面  
-- 整段终端搬运：显示最稳，前端基本绑死在 TUI 上  
-- App Server：事件是结构化的，速度和协议深度跟官方客户端同一层；Timeline 前端你可以自己做，审批、消息、用量都能按产品来排，同时还是原汁原味的 Codex 运行时  
+后来翻 Codex 源码，发现官方还留了一手：**App Server**——不拉 TUI，Core 挂成长期进程，外面用双向 JSON-RPC。事件是结构化的，前端你可以自己排。
 
-通信上我们是：电脑侧 `codex app-server` 走 stdio 上的 JSON-RPC，手机侧经 EasyAIConfig 用 HTTP + SSE 收事件流——不刮 ANSI，所以又快又干净。
+我就把这条接到 **EasyAIConfig**：电脑起 `codex app-server`，stdio 上走 JSON-RPC；手机经 **HTTP + SSE** 吃事件流，自己画 Timeline——消息、审批、用量按产品来，**不刮 ANSI**。本机还能当配置中心，按会话切 `CODEX_HOME` 多账号。
 
-想研究的直接看代码，完全开源。
+所以记一张图就够：
+
+- **要编排、要原版终端、要并行 worktree** → 去 **Orca**  
+- **要手机上的结构化 Timeline、审批做成按钮、协议层远程** → 看 **EasyAIConfig**（开源）  
+
+不是谁取代谁。最大的价值是让爱折腾的人知道：**远程成立，而且有的选。**  
+代码都开源，想拆的直接看。
 
 ---
 
-## 分镜表（上层素材）
+## 对比要点（画面用 · 来自源码）
 
-| 时间 | 底层 | 上层 | 旁白要点 | 素材文件 |
-|------|------|------|----------|----------|
-| 0–4s | talk | 大标题卡 | 钩子：远程 Codex？还能这样 | （HTML） |
-| 4–12s | talk | Orca / 竞品意象或文字卡 | Hook vs 终端镜像 | `ref-orca-note` 可选 |
-| 12–22s | talk | 架构简图：App Server + JSON-RPC | 翻源码发现官方能力 | `diagram-app-server` HTML |
-| 22–32s | talk | **真机 Timeline** + 桌面窗 | EasyAIConfig 安卓接上 | `real-phone-*` `real-desktop-*` |
-| 32–42s | talk | **三列对比卡** 依次高亮 | Hook / 终端 / App Server | HTML chart |
-| 42–50s | talk | 通信链路：stdio → HTTP+SSE | 不刮 ANSI | `diagram-sse` HTML |
-| 50–55s | talk | Logo / GitHub / 开源 CTA | 看代码，完全开源 | HTML outro |
+| | Orca | EasyAIConfig 快速通道 |
+|--|------|----------------------|
+| 驱 Codex | PTY + **TUI**（主路径） | **`app-server` JSON-RPC** |
+| 手机主界面 | 终端镜像 / scrollback | **结构化 Timeline** |
+| 审批 | 终端交互 / hooks 状态 | **产品 UI 按钮** 回 RPC |
+| 手机传输 | WebSocket | **HTTP + SSE** |
+| 强项 | 多 Agent、worktree 编排 | 协议层远程 + 配置中心 |
 
-## 口播对齐字幕（底栏）
+Orca **没做成**（或不是主路径）的几件——口播用「路线不同」说，别用「它不行」：
+1. 不以 app-server Timeline 当手机主对话面  
+2. 不把审批做成独立产品卡片协议  
+3. 远程主路径不是「不刮 ANSI 的结构化事件流」  
 
-- 0–4：远程 Codex · 换条路  
-- 4–12：Hook 快 · 终端稳 · 都成熟  
-- 12–22：官方 App Server · JSON-RPC  
-- 22–32：EasyAIConfig · 手机 Timeline  
-- 32–42：三种方案 · 一眼看清  
-- 42–50：stdio + HTTP/SSE · 不刮屏  
-- 50–55：开源 · 代码里见  
+EasyAIConfig **也没做成** Orca 那种：并行 worktree IDE、多 CLI Agent 统一编排——大方承认。
+
+---
+
+## 分镜表
+
+| 时间 | 上层 | 旁白要点 |
+|------|------|----------|
+| 0–5s | 标题 | 远程还能这样 · 给爱折腾的人 |
+| 5–18s | Orca 强项卡 | 推 Orca：TUI、worktree、手机遥控台 |
+| 18–28s | 「差在哪」两点 | 终端镜像 vs 结构化 Timeline |
+| 28–40s | EasyAIConfig 真机 | App Server · Timeline · 审批按钮 |
+| 40–50s | 双推荐表 | 编排→Orca · 协议 Timeline→EasyAIConfig |
+| 50–58s | 收束 | 有选项就值了 · 开源 |
+
+## 底栏字幕
+
+- 0–5：远程 Codex · 爱折腾的人  
+- 5–18：Orca · 终端稳 · 编排强 · 推荐  
+- 18–28：镜像遥控台 ≠ 协议 Timeline  
+- 28–40：EasyAIConfig · App Server · SSE  
+- 40–50：两条路 · 按需选  
+- 50–58：知道有选项 · 就值了  
 
 ## 易错口径
 
 | 别说 | 要说 |
 |------|------|
-| WebSocket 推事件 | HTTP + SSE |
-| 我们 fork 了 Codex | 接官方 `codex app-server` |
-| 比 Orca 全面碾压 | 路线不同：结构化协议 vs TUI/Hook |
+| Orca 不能远程 / 过时 | Orca 成熟；主路径是 TUI+镜像 |
+| 只有我们能远程 | 两条路都成立 |
+| WebSocket（指 EasyAIConfig） | EasyAIConfig 是 HTTP + SSE；Orca 手机是 WS |
+| 我们改了 Codex | 接官方 app-server |

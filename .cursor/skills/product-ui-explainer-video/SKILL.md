@@ -16,7 +16,9 @@ description: >-
 User wants a **短视频画面**：产品真 UI + 旁白信息点 + 图表讲解。  
 内容可变（文案 / 产品 / 镜头），**流水线不变**。
 
-**Agent 博主默认模型**：底层可选 `assets/talking/talk.mp4`（用户出镜说话），上层 HTML 叠真 UI / 图表 / 字幕 / 高亮。用户写文案与配音/出镜；Agent 配图与切换素材。命令见仓库 `docs/PIPELINE.md`。
+**Agent 博主默认协作（已固化）**：用户先拍 `assets/talking/talk.mp4`（+ 可选产品截帧），再说「素材好了 / 合成」→ Agent 写 HTML 上层并 `preview`/`render`。详见 `docs/PIPELINE.md`。
+
+**Agent 博主画面模型**：底层可选出镜说话视频，上层 HTML 叠真 UI / 图表 / 字幕 / 高亮。用户负责文案与出镜；Agent 负责截帧整理、hotspot、图表、镜头切换。
 
 ## Non-negotiables
 
