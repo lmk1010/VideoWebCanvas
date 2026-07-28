@@ -1,6 +1,6 @@
 # 第 1 期录制清单（重启后拍）
 
-目录：`demos/easyaiconfig-codex-remote/`
+目录：`demos/01-easyaiconfig-codex-remote/`
 
 ## 开拍前
 
@@ -24,8 +24,8 @@
 ```bash
 # 桌面窗（点选 EasyAIConfig）
 cd /Users/liumingkang/AI/MK/VideoWebCanvas
-./scripts/capture-window.sh easyaiconfig-codex-remote real-desktop-home
-./scripts/capture-window.sh easyaiconfig-codex-remote real-desktop-session
+./scripts/capture-window.sh 01-easyaiconfig-codex-remote real-desktop-home
+./scripts/capture-window.sh 01-easyaiconfig-codex-remote real-desktop-session
 ```
 
 | 文件名 | 拍什么 | 时长建议 |

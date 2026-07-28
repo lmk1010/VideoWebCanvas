@@ -45,19 +45,20 @@ npm run render -- my-topic    # → output/my-topic-draft.mp4
 
 ## 目录
 
-**铁律：一期一个文件夹**（文案 + 素材 + HTML + 成片都在 `demos/<slug>/`）。
+**铁律：一期一个文件夹，且带序号** `demos/NN-slug/`（见 [demos/EPISODES.md](./demos/EPISODES.md)）。
 
 ```
 VideoWebCanvas/
-  demos/<slug>/                 # = 完整的一期
-    BRIEF.md / SCRIPT.md
-    assets/talking/             # 出镜口播
-    assets/ui/                  # 真 UI 截帧
-    assets/raw/                 # 其它原始录屏
-    index.html                  # 上层 composition
-    output/draft.mp4            # 成片（也在本期内）
-  scripts/                      # new / capture / preview / render
-  docs/PIPELINE.md              # 协作流程
+  demos/
+    EPISODES.md                 # 期数总表
+    00-neox-byok/               # 样板
+    01-easyaiconfig-codex-remote/  # 第 1 期
+      BRIEF.md / SCRIPT.md
+      assets/talking|ui|raw/
+      index.html
+      output/draft.mp4
+  scripts/
+  docs/PIPELINE.md
 ```
 
 | 可变（每期） | 固化（工程） |
@@ -68,14 +69,15 @@ VideoWebCanvas/
 
 ## Demo
 
-| Demo | 说明 |
-|------|------|
-| [neox-byok](./demos/neox-byok) | NeoX「如何配置 BYOK」样板 · ~48s · 真 Providers 截帧 + 延迟条 |
-| [easyaiconfig-codex-remote](./demos/easyaiconfig-codex-remote) | **第 1 期** · 远程 Codex / App Server · EasyAIConfig · 录制中 |
+| 期 | Demo | 说明 |
+|----|------|------|
+| 样板 | [00-neox-byok](./demos/00-neox-byok) | NeoX BYOK · ~48s |
+| 第 1 期 | [01-easyaiconfig-codex-remote](./demos/01-easyaiconfig-codex-remote) | 远程 Codex · EasyAIConfig · 录制中 |
 
 ```bash
-npm run preview -- neox-byok
-npm run render -- neox-byok
+npm run episodes
+npm run preview -- 01-easyaiconfig-codex-remote
+npm run render -- 01-easyaiconfig-codex-remote
 ```
 
 ## 设计原则（摘）

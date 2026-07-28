@@ -50,4 +50,4 @@
 
 ## 参考样板
 
-`demos/neox-byok/` + skill `product-ui-explainer-video` + `docs/PIPELINE.md`
+`demos/00-neox-byok/` + skill `product-ui-explainer-video` + `docs/PIPELINE.md`

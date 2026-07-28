@@ -1,0 +1,12 @@
+{
+  "name": "00-neox-byok",
+  "title": "NeoX · 如何配置 BYOK（样板）",
+  "duration": 48,
+  "width": 1920,
+  "height": 1080,
+  "topic": "NeoX BYOK provider setup with charts and glass UI",
+  "language": "zh-CN",
+  "episode": 0,
+  "episodeFolder": "demos/00-neox-byok",
+  "slug": "neox-byok"
+}

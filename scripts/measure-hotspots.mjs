@@ -23,7 +23,7 @@ function arg(name, fallback) {
   return i >= 0 ? process.argv[i + 1] : fallback;
 }
 
-const slug = arg("slug", "neox-byok");
+const slug = arg("slug", "00-neox-byok");
 const cdp = arg("cdp", "http://127.0.0.1:41888");
 const demo = join(ROOT, "demos", slug);
 const confPath = arg("config", join(demo, "hotspot-targets.json"));

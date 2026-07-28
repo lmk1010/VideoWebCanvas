@@ -11,7 +11,7 @@
 
 ```bash
 # 桌面静帧
-./scripts/capture-window.sh easyaiconfig-codex-remote real-desktop-home
+./scripts/capture-window.sh 01-easyaiconfig-codex-remote real-desktop-home
 
 # 预览 / 渲染
 npm run preview -- easyaiconfig-codex-remote

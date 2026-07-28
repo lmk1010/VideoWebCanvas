@@ -1,7 +1,7 @@
 {
   "name": "videowebcanvas",
   "private": true,
-  "description": "MK's VideoWebCanvas — talking-head base + product UI overlays for agent-blogger shorts (HyperFrames)",
+  "description": "MK's VideoWebCanvas — numbered episode folders, talking-head + UI overlays (HyperFrames)",
   "author": "MK",
   "repository": {
     "type": "git",
@@ -9,14 +9,17 @@
   },
   "scripts": {
     "new": "bash scripts/new-demo.sh",
+    "episodes": "bash scripts/list-episodes.sh",
     "preview": "bash scripts/preview-demo.sh",
     "render": "bash scripts/render-demo.sh",
     "capture": "bash scripts/capture-window.sh",
     "measure": "node scripts/measure-hotspots.mjs",
     "gen:preview": "python3 scripts/gen-preview-local.py",
-    "demo:neox-byok": "npm run preview -- neox-byok",
-    "studio:neox-byok": "npm --prefix demos/neox-byok run dev",
-    "render:neox-byok": "npm run render -- neox-byok",
-    "check:neox-byok": "npm --prefix demos/neox-byok run check"
+    "demo:neox-byok": "npm run preview -- 00-neox-byok",
+    "studio:neox-byok": "npm --prefix demos/00-neox-byok run dev",
+    "render:neox-byok": "npm run render -- 00-neox-byok",
+    "check:neox-byok": "npm --prefix demos/00-neox-byok run check",
+    "demo:ep01": "npm run preview -- 01-easyaiconfig-codex-remote",
+    "render:ep01": "npm run render -- 01-easyaiconfig-codex-remote"
   }
 }

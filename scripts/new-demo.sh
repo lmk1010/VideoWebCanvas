@@ -1,26 +1,41 @@
 #!/usr/bin/env bash
-# Scaffold one self-contained episode folder under demos/<slug>/
-# Everything for that video lives here: script, raw footage, UI shots, HTML, output.
+# Scaffold numbered episode: demos/NN-<slug>/
 # Usage: ./scripts/new-demo.sh <slug> ["Title"]
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SLUG="${1:-}"
-TITLE="${2:-$SLUG}"
+# shellcheck source=lib/episode.sh
+source "$ROOT/scripts/lib/episode.sh"
 
-if [[ -z "$SLUG" ]]; then
+RAW="${1:-}"
+TITLE="${2:-$RAW}"
+
+if [[ -z "$RAW" ]]; then
   echo "Usage: ./scripts/new-demo.sh <slug> [\"Title\"]"
-  exit 1
-fi
-if [[ ! "$SLUG" =~ ^[a-z0-9][a-z0-9-]*$ ]]; then
-  echo "slug must be lowercase kebab-case: my-topic"
+  echo "Creates demos/NN-<slug>/  (NN auto-increments)"
   exit 1
 fi
 
-DEST="$ROOT/demos/$SLUG"
+# Allow passing already-numbered name
+if [[ "$RAW" =~ ^[0-9]{2}-[a-z0-9][a-z0-9-]*$ ]]; then
+  FOLDER="$RAW"
+  SLUG="${RAW#??-}"
+elif [[ "$RAW" =~ ^[a-z0-9][a-z0-9-]*$ ]]; then
+  SLUG="$RAW"
+  NUM="$(next_episode_num "$ROOT/demos")"
+  FOLDER="$(printf "%02d-%s" "$NUM" "$SLUG")"
+else
+  echo "slug must be lowercase kebab-case (optional NN- prefix)"
+  exit 1
+fi
+
+DEST="$ROOT/demos/$FOLDER"
 if [[ -e "$DEST" ]]; then
   echo "Already exists: $DEST"
   exit 1
 fi
+
+EP_NUM="$(echo "$FOLDER" | sed -n 's/^\([0-9][0-9]\)-.*/\1/p')"
+EP_NUM=$((10#$EP_NUM))
 
 mkdir -p \
   "$DEST/assets/talking" \
@@ -31,92 +46,77 @@ mkdir -p \
 
 cp "$ROOT/templates/briefs/BRIEF.template.md" "$DEST/BRIEF.md"
 if [[ "$(uname)" == Darwin ]]; then
-  sed -i '' "s/<slug>/$SLUG/g" "$DEST/BRIEF.md"
+  sed -i '' "s/<slug>/$FOLDER/g" "$DEST/BRIEF.md"
 else
-  sed -i "s/<slug>/$SLUG/g" "$DEST/BRIEF.md"
+  sed -i "s/<slug>/$FOLDER/g" "$DEST/BRIEF.md"
 fi
 
 cat > "$DEST/README.md" << EOF
-# $TITLE
+# 第 ${EP_NUM} 期 · $TITLE
 
-**一期一个文件夹**：本目录包含这一期的全部文案、素材、HTML 与成片。
+文件夹：\`demos/$FOLDER/\`（序号 = 期数，一眼能数有多少期）
 
 \`\`\`
-demos/$SLUG/
-  BRIEF.md / SCRIPT.md / RECORDING.md   # 文案与拍摄清单
-  assets/talking/talk.mp4               # 你拍的出镜口播
-  assets/ui/                            # 产品截帧 / 真 UI
-  assets/raw/                           # 其它原始录屏（手机等）
-  index.html                            # 上层 composition（Agent）
-  output/draft.mp4                      # 渲染成片（也在本期内）
+demos/$FOLDER/
+  BRIEF.md / SCRIPT.md / RECORDING.md
+  assets/talking/talk.mp4
+  assets/ui/
+  assets/raw/
+  index.html
+  output/draft.mp4
 \`\`\`
 
-## 你
-
-1. 改 BRIEF / SCRIPT  
-2. 拍视频 → \`assets/talking/\`、\`assets/raw/\`、\`assets/ui/\`  
-3. 跟 Agent 说「素材好了 / 合成」
-
-## Agent
-
-改 \`index.html\` → \`npm run preview -- $SLUG\` → \`npm run render -- $SLUG\`  
-成片落在 **本文件夹** \`output/draft.mp4\`。
+拍完素材进本目录，跟 Agent 说「素材好了 / 合成」。
+成片：\`npm run render -- $FOLDER\` → \`output/draft.mp4\`
 EOF
 
 cat > "$DEST/SCRIPT.md" << EOF
-# $TITLE — 口播 / 分镜
-
-时长见 BRIEF.md。
+# 第 ${EP_NUM} 期 · $TITLE — 口播 / 分镜
 
 | 时间 | 底层 | 上层 | 旁白 | 素材 |
 |------|------|------|------|------|
 | 0–Ns | talking | 标题 | … | assets/talking/talk.mp4 |
-
-口播底轨：\`assets/talking/talk.mp4\`  
-产品静帧：\`assets/ui/\`  
-其它录屏：\`assets/raw/\`
 EOF
 
 cat > "$DEST/RECORDING.md" << EOF
-# 拍摄清单 · $TITLE
+# 第 ${EP_NUM} 期拍摄清单 · $TITLE
 
-全部放进本文件夹，不要散落到别处。
+全部放进 \`demos/$FOLDER/\`。
 
 | 放哪 | 拍什么 |
 |------|--------|
-| \`assets/talking/talk.mp4\` | 出镜口播（主轨） |
-| \`assets/ui/real-*.png\` | 产品窗截图 |
-| \`assets/raw/*.mp4\` | 手机录屏 / 补充镜头 |
-
-拍完跟 Agent 说：素材好了 / 合成。
+| assets/talking/talk.mp4 | 出镜口播 |
+| assets/ui/real-*.png | 产品截图 |
+| assets/raw/* | 其它录屏 |
 EOF
 
 cat > "$DEST/CAPTURE.md" << EOF
-# Capture · $TITLE
+# Capture · 第 ${EP_NUM} 期 · $TITLE
 
 \`\`\`bash
-# 桌面静帧 → 本集 assets/ui/
-./scripts/capture-window.sh $SLUG real-hero
+./scripts/capture-window.sh $FOLDER real-hero
+npm run preview -- $FOLDER
+npm run render -- $FOLDER
 \`\`\`
-
-口播 → \`assets/talking/\` · 其它 → \`assets/raw/\` · 成片 → \`output/draft.mp4\`
 EOF
 
 cat > "$DEST/meta.json" << EOF
 {
-  "name": "$SLUG",
+  "name": "$FOLDER",
+  "slug": "$SLUG",
+  "episode": $EP_NUM,
   "title": "$TITLE",
   "duration": 48,
   "width": 1920,
   "height": 1080,
   "language": "zh-CN",
-  "episodeFolder": "demos/$SLUG"
+  "episodeFolder": "demos/$FOLDER"
 }
 EOF
 
 cat > "$DEST/package.json" << EOF
 {
-  "name": "$SLUG",
+  "name": "$FOLDER",
   "private": true,
   "type": "module",
   "scripts": {
@@ -148,9 +148,9 @@ touch \
   "$DEST/assets/raw/.gitkeep" \
   "$DEST/output/.gitkeep"
 
-echo "Created episode folder: $DEST"
-echo "All materials for this video go inside this folder."
-echo "  talk  → assets/talking/"
-echo "  UI    → assets/ui/"
-echo "  raw   → assets/raw/"
-echo "  mp4   → output/draft.mp4 (after render)"
+# refresh episode index
+bash "$ROOT/scripts/list-episodes.sh" > "$ROOT/demos/EPISODES.md" || true
+
+echo "Created 第 ${EP_NUM} 期 → $DEST"
+echo "  npm run preview -- $FOLDER"
+echo "  npm run render -- $FOLDER"

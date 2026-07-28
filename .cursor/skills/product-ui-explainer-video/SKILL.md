@@ -58,7 +58,7 @@ Then track:
 | `hotspots.json` 坐标 | CAPTURE：Screen Recording / 勿 CDP 录玻璃 |
 | 图表数字与标注文案 | GSAP seek + HyperFrames render |
 
-**新片**：复制 `demos/neox-byok` 或 `hyperframes init`，换 BRIEF/SCRIPT/截帧/hotspots，不要重发明结构。
+**新片**：复制 `demos/00-neox-byok` 或 `hyperframes init`，换 BRIEF/SCRIPT/截帧/hotspots，不要重发明结构。
 
 ## Capture (glass-safe)
 
@@ -91,5 +91,5 @@ Then track:
 
 ## Reference demo
 
-`demos/neox-byok/` — BYOK 48s 样板。  
+`demos/00-neox-byok/` — BYOK 48s 样板。  
 详规：[reference.md](reference.md) · Brief 模板：`templates/briefs/BRIEF.template.md`

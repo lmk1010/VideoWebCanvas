@@ -6,7 +6,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 NAME="${1:-providers}"
-OUT="$ROOT/demos/neox-byok/assets/ui/${NAME}.png"
+OUT="$ROOT/demos/00-neox-byok/assets/ui/${NAME}.png"
 mkdir -p "$(dirname "$OUT")"
 echo "Click the NeoX window… saving to $OUT"
 screencapture -w -o "$OUT"

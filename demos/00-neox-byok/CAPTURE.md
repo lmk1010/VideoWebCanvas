@@ -12,7 +12,7 @@
 
 ```bash
 # 交互选窗
-screencapture -w -o demos/neox-byok/assets/ui/providers.png
+screencapture -w -o demos/00-neox-byok/assets/ui/providers.png
 
 # 或 NeoX scratchpad WindowRecorder
 ./WindowRecorder --owner Neox --out /tmp/neox.mov --seconds 1
