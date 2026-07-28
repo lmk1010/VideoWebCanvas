@@ -3,9 +3,9 @@
   "title": "还可以这样远程使用 Codex？惊呆了",
   "episode": 1,
   "product": "EasyAIConfig",
-  "duration": 55,
+  "duration": 58,
   "width": 1920,
   "height": 1080,
   "language": "zh-CN",
-  "topic": "Codex App Server remote via EasyAIConfig Android Timeline (HTTP+SSE)"
+  "topic": "Remote Codex map: recommend Orca (TUI/worktree) and EasyAIConfig (app-server Timeline)"
 }

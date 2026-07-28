@@ -1,66 +1,55 @@
 # 稳定出片流水线（Agent 博主）
 
-## 默认协作方式（已固化）
+## 铁律：一期一个文件夹
 
-```
-你（MK）                          Agent（本仓库）
-────────                          ──────────────
-1. 定选题 / 改 SCRIPT（可一起润色）
-2. 拍 talk.mp4（出镜+口播）    →  放入 demos/<slug>/assets/talking/
-3. 顺手截/录产品素材（可选）   →  放入 demos/<slug>/assets/ui/
-4. 跟我说「素材好了 / 合成」  →  写/改 HTML 上层（图表、对比、真 UI 叠层）
-                              →  preview → render → output/<slug>-draft.mp4
-5. 你剪辑里可再调音画、加 BGM
-```
-
-**你先拍，我后叠 HTML 再合成。** 不要等 HTML 完美再拍口播。
-
-## 画面模型
-
-```
-┌──────────────────────────────┐
-│  上层：真 UI / 对比卡 / 字幕 / 高亮  │  ← HyperFrames HTML（Agent 做）
-├──────────────────────────────┤
-│  底层：你说话的视频                │  ← assets/talking/talk.mp4（你拍）
-└──────────────────────────────┘
-```
-
-## 一键命令
-
-```bash
-npm run new -- my-topic "标题"           # 新片骨架
-# 你拍完并拷贝素材后：
-npm run preview -- my-topic              # 本地 scrub
-npm run render -- my-topic               # → output/my-topic-draft.mp4
-./scripts/capture-window.sh my-topic x   # 补桌面静帧
-```
-
-## 每期目录约定
+每一期视频 = `demos/<slug>/` **一个目录装下全部**：
 
 ```
 demos/<slug>/
-  BRIEF.md / SCRIPT.md     # 文案（可先润色再拍）
-  RECORDING.md             # 拍摄清单
-  assets/talking/talk.mp4  # 你拍（gitignore 大文件，本地放）
-  assets/ui/real-*         # 你截/录
-  index.html               # Agent 叠层 composition
+  README.md                 # 本集说明
+  BRIEF.md / SCRIPT.md      # 文案
+  RECORDING.md / CAPTURE.md # 拍摄清单
+  index.html                # 上层 HTML（Agent）
+  meta.json
+  assets/
+    talking/talk.mp4        # 你拍的出镜口播
+    ui/real-*.png           # 产品截帧
+    raw/                    # 手机录屏等原始素材
+    logos/
+  output/
+    draft.mp4               # 成片也在本期内（主产物）
 ```
 
-## 触发词（跟 Agent 说）
+大视频默认不进 git（太重），但**路径约定必须在本文件夹**，方便你本地和 Agent 对齐。
+
+## 默认协作
+
+```
+你（MK）                              Agent
+────────                              ─────
+1. npm run new -- slug "标题"         （或已有目录）
+2. 润色 SCRIPT（可一起）
+3. 拍素材 → 全部丢进该 slug 的 assets/
+4. 说「素材好了 / 合成」          →  改 HTML → preview → render
+                                  →  demos/<slug>/output/draft.mp4
+5. 剪辑里可再调
+```
+
+**你先拍，素材进本期文件夹；我再叠 HTML 并合成进同一文件夹。**
+
+## 命令
+
+```bash
+npm run new -- my-topic "标题"      # 建本期文件夹
+npm run preview -- my-topic         # 预览
+npm run render -- my-topic          # → demos/my-topic/output/draft.mp4
+./scripts/capture-window.sh my-topic real-hero
+```
+
+## 触发词
 
 | 你说 | Agent 做 |
 |------|----------|
-| 润色脚本 / 改口播 | 改 SCRIPT.md + 对齐分镜 |
-| 素材好了 / 开始合成 | 读 talk + ui，改 HTML，preview，render |
-| 只要上层 / 对比卡 | 先做 HTML 壳，talk 后补 |
-| 新开一期 | `npm run new` + BRIEF/SCRIPT |
-
-## 固化资产
-
-| 路径 | 角色 |
-|------|------|
-| `.cursor/skills/product-ui-explainer-video/` | Agent 流程 |
-| `.cursor/rules/videowebcanvas-demo.mdc` | 改 demo 约束 |
-| `scripts/*` | new / preview / render / capture |
-| `demos/neox-byok` | 真 UI + hotspot 样板 |
-| `demos/easyaiconfig-codex-remote` | 第 1 期 · 双推对比样板 |
+| 新开一期 | `new-demo` + BRIEF/SCRIPT |
+| 润色脚本 | 改该文件夹 SCRIPT.md |
+| 素材好了 / 合成 | 读该文件夹 assets，改 index.html，render 到 `output/draft.mp4` |

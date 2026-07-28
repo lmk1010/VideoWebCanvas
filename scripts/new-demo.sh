@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Scaffold a new VideoWebCanvas demo from the neox-byok pipeline template.
+# Scaffold one self-contained episode folder under demos/<slug>/
+# Everything for that video lives here: script, raw footage, UI shots, HTML, output.
 # Usage: ./scripts/new-demo.sh <slug> ["Title"]
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -21,43 +22,84 @@ if [[ -e "$DEST" ]]; then
   exit 1
 fi
 
-SRC="$ROOT/demos/neox-byok"
-if [[ ! -d "$SRC" ]]; then
-  echo "Template missing: $SRC"
-  exit 1
-fi
+mkdir -p \
+  "$DEST/assets/talking" \
+  "$DEST/assets/ui" \
+  "$DEST/assets/raw" \
+  "$DEST/assets/logos" \
+  "$DEST/output"
 
-mkdir -p "$DEST/assets/ui" "$DEST/assets/talking" "$DEST/assets/logos"
-# Minimal composition shell (not a full copy of BYOK story)
 cp "$ROOT/templates/briefs/BRIEF.template.md" "$DEST/BRIEF.md"
-# Replace slug placeholder in brief
 if [[ "$(uname)" == Darwin ]]; then
   sed -i '' "s/<slug>/$SLUG/g" "$DEST/BRIEF.md"
 else
   sed -i "s/<slug>/$SLUG/g" "$DEST/BRIEF.md"
 fi
 
+cat > "$DEST/README.md" << EOF
+# $TITLE
+
+**一期一个文件夹**：本目录包含这一期的全部文案、素材、HTML 与成片。
+
+\`\`\`
+demos/$SLUG/
+  BRIEF.md / SCRIPT.md / RECORDING.md   # 文案与拍摄清单
+  assets/talking/talk.mp4               # 你拍的出镜口播
+  assets/ui/                            # 产品截帧 / 真 UI
+  assets/raw/                           # 其它原始录屏（手机等）
+  index.html                            # 上层 composition（Agent）
+  output/draft.mp4                      # 渲染成片（也在本期内）
+\`\`\`
+
+## 你
+
+1. 改 BRIEF / SCRIPT  
+2. 拍视频 → \`assets/talking/\`、\`assets/raw/\`、\`assets/ui/\`  
+3. 跟 Agent 说「素材好了 / 合成」
+
+## Agent
+
+改 \`index.html\` → \`npm run preview -- $SLUG\` → \`npm run render -- $SLUG\`  
+成片落在 **本文件夹** \`output/draft.mp4\`。
+EOF
+
 cat > "$DEST/SCRIPT.md" << EOF
 # $TITLE — 口播 / 分镜
 
-时长目标见 BRIEF.md。
+时长见 BRIEF.md。
 
-| 时间 | 底层 | 上层素材 | 旁白 | 信息点 |
-|------|------|----------|------|--------|
-| 0–Ns | talking / UI | 标题卡 | … | … |
+| 时间 | 底层 | 上层 | 旁白 | 素材 |
+|------|------|------|------|------|
+| 0–Ns | talking | 标题 | … | assets/talking/talk.mp4 |
 
-## 口播底轨
-
-把说话视频放到 \`assets/talking/talk.mp4\`（可选），上层 HTML 叠图表 / 真 UI / 字幕。
+口播底轨：\`assets/talking/talk.mp4\`  
+产品静帧：\`assets/ui/\`  
+其它录屏：\`assets/raw/\`
 EOF
 
-cat > "$DEST/CAPTURE.md" << 'EOF'
-# Capture
+cat > "$DEST/RECORDING.md" << EOF
+# 拍摄清单 · $TITLE
 
-1. Screen Recording：系统设置 → 隐私与安全性 → 屏幕录制 → Terminal + Cursor
-2. 静帧：`../../scripts/capture-window.sh <demo-slug> <asset-name>`
-3. Hotspots：`../../scripts/measure-hotspots.mjs`（需产品 CDP）
-4. 口播底轨：自行拍摄 → `assets/talking/talk.mp4`
+全部放进本文件夹，不要散落到别处。
+
+| 放哪 | 拍什么 |
+|------|--------|
+| \`assets/talking/talk.mp4\` | 出镜口播（主轨） |
+| \`assets/ui/real-*.png\` | 产品窗截图 |
+| \`assets/raw/*.mp4\` | 手机录屏 / 补充镜头 |
+
+拍完跟 Agent 说：素材好了 / 合成。
+EOF
+
+cat > "$DEST/CAPTURE.md" << EOF
+# Capture · $TITLE
+
+\`\`\`bash
+# 桌面静帧 → 本集 assets/ui/
+./scripts/capture-window.sh $SLUG real-hero
+\`\`\`
+
+口播 → \`assets/talking/\` · 其它 → \`assets/raw/\` · 成片 → \`output/draft.mp4\`
 EOF
 
 cat > "$DEST/meta.json" << EOF
@@ -67,7 +109,8 @@ cat > "$DEST/meta.json" << EOF
   "duration": 48,
   "width": 1920,
   "height": 1080,
-  "language": "zh-CN"
+  "language": "zh-CN",
+  "episodeFolder": "demos/$SLUG"
 }
 EOF
 
@@ -93,20 +136,21 @@ cat > "$DEST/hyperframes.json" << 'EOF'
 EOF
 
 cp "$ROOT/templates/demo-shell/index.html" "$DEST/index.html"
-# inject title
 if [[ "$(uname)" == Darwin ]]; then
   sed -i '' "s/__TITLE__/$TITLE/g" "$DEST/index.html"
 else
   sed -i "s/__TITLE__/$TITLE/g" "$DEST/index.html"
 fi
 
-# placeholder keepdirs
-touch "$DEST/assets/ui/.gitkeep" "$DEST/assets/talking/.gitkeep"
+touch \
+  "$DEST/assets/ui/.gitkeep" \
+  "$DEST/assets/talking/.gitkeep" \
+  "$DEST/assets/raw/.gitkeep" \
+  "$DEST/output/.gitkeep"
 
-echo "Created $DEST"
-echo "Next:"
-echo "  1. Edit demos/$SLUG/BRIEF.md + SCRIPT.md"
-echo "  2. Drop talking-head → demos/$SLUG/assets/talking/talk.mp4 (optional)"
-echo "  3. Capture UI → ./scripts/capture-window.sh $SLUG real-hero"
-echo "  4. npm run preview -- $SLUG"
-echo "  5. npm run render -- $SLUG"
+echo "Created episode folder: $DEST"
+echo "All materials for this video go inside this folder."
+echo "  talk  → assets/talking/"
+echo "  UI    → assets/ui/"
+echo "  raw   → assets/raw/"
+echo "  mp4   → output/draft.mp4 (after render)"

@@ -45,18 +45,19 @@ npm run render -- my-topic    # → output/my-topic-draft.mp4
 
 ## 目录
 
+**铁律：一期一个文件夹**（文案 + 素材 + HTML + 成片都在 `demos/<slug>/`）。
+
 ```
 VideoWebCanvas/
-  demos/<slug>/                 # 每一期一个片子
-    BRIEF.md / SCRIPT.md        # 文案与分镜（你来写）
-    assets/talking/             # 出镜口播底轨
-    assets/ui/                  # 真 UI 截帧 + hotspots.json
-  scripts/                      # new / capture / measure / preview / render
-  templates/                    # Brief 模板 + demo 壳
-  .cursor/skills/               # Agent 出片说明书
-  .cursor/rules/                # 改 demo 时的硬约束
-  docs/                         # 架构与产线
-  output/                       # 渲染产物（不入库）
+  demos/<slug>/                 # = 完整的一期
+    BRIEF.md / SCRIPT.md
+    assets/talking/             # 出镜口播
+    assets/ui/                  # 真 UI 截帧
+    assets/raw/                 # 其它原始录屏
+    index.html                  # 上层 composition
+    output/draft.mp4            # 成片（也在本期内）
+  scripts/                      # new / capture / preview / render
+  docs/PIPELINE.md              # 协作流程
 ```
 
 | 可变（每期） | 固化（工程） |

@@ -1,6 +1,7 @@
 node_modules/
 .hyperframes/
 dist/
+# Repo-level render alias (optional); canonical draft lives in demos/<slug>/output/
 output/*.mp4
 output/*.png
 output/*.mov
@@ -8,9 +9,19 @@ output/frames/
 .DS_Store
 *.log
 .env
+
+# Per-episode large media (keep folder; ignore binaries in git)
 demos/*/assets/talking/*.mp4
 demos/*/assets/talking/*.mov
+demos/*/assets/raw/*.mp4
+demos/*/assets/raw/*.mov
+demos/*/assets/raw/*.png
 !demos/*/assets/talking/.gitkeep
+!demos/*/assets/raw/.gitkeep
+demos/*/output/*.mp4
+demos/*/output/*.png
+demos/*/output/*.mov
+!demos/*/output/.gitkeep
 
 .thumbnails/
 demos/**/.thumbnails/

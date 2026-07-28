@@ -32,19 +32,20 @@ User wants a **短视频画面**：产品真 UI + 旁白信息点 + 图表讲解
 ## New video checklist
 
 ```bash
-npm run new -- <slug> "标题"
+npm run new -- <slug> "标题"   # → demos/<slug>/ 一期一文件夹
 ```
+
+**一期一个文件夹**：文案、`assets/talking|ui|raw`、`index.html`、`output/draft.mp4` 全在 `demos/<slug>/`。
 
 Then track:
 
 ```
-- [ ] BRIEF.md + SCRIPT.md（用户文案；分镜含「底层 talking / 上层素材」）
-- [ ] assets/talking/talk.mp4（可选，用户拍摄）
-- [ ] Real UI：npm run capture -- <slug> real-…
-- [ ] hotspots：node scripts/measure-hotspots.mjs --slug <slug>
-- [ ] index.html：shot-stage + .hot；可选 talk-layer video
+- [ ] BRIEF.md + SCRIPT.md
+- [ ] assets/talking/talk.mp4（用户拍，放本期内）
+- [ ] assets/ui/ + assets/raw/（截帧/录屏，放本期内）
+- [ ] index.html 上层
 - [ ] npm run preview -- <slug>
-- [ ] npm run render -- <slug>  → output/<slug>-draft.mp4
+- [ ] npm run render -- <slug>  → demos/<slug>/output/draft.mp4
 ```
 
 ## Content vs pipeline
