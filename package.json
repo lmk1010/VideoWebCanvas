@@ -1,7 +1,12 @@
 {
   "name": "videowebcanvas",
   "private": true,
-  "description": "HTML/Web compositions for short-video graphics — talking-head base + product UI overlays (HyperFrames)",
+  "description": "MK's VideoWebCanvas — talking-head base + product UI overlays for agent-blogger shorts (HyperFrames)",
+  "author": "MK",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lmk1010/VideoWebCanvas.git"
+  },
   "scripts": {
     "new": "bash scripts/new-demo.sh",
     "preview": "bash scripts/preview-demo.sh",
